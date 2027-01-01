@@ -509,6 +509,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
 
   </div>
   <!-- ACTIVE SIDEBAR NAVIGATION -->
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -516,21 +517,29 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const sections = Array.from(navLinks)
         .map(link => document.querySelector(link.getAttribute("href")))
-        .filter(section => section !== null);
+        .filter(Boolean);
 
     function updateActiveLink() {
 
         let currentSection = sections[0];
 
-        sections.forEach(section => {
-            const sectionTop = section.getBoundingClientRect().top;
+        // Detect when the page reaches the bottom
+        const atBottom =
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 5;
 
-            if (sectionTop <= 150) {
-                currentSection = section;
-            }
-        });
+        if (atBottom) {
+            currentSection = sections[sections.length - 1];
+        } else {
+            const marker = window.scrollY + window.innerHeight * 0.35;
 
-        // Highlight the correct navigation link
+            sections.forEach(section => {
+                if (section.getBoundingClientRect().top + window.scrollY <= marker) {
+                    currentSection = section;
+                }
+            });
+        }
+
         navLinks.forEach(link => {
             link.classList.toggle(
                 "active",
@@ -542,10 +551,9 @@ document.addEventListener("DOMContentLoaded", function () {
     window.addEventListener("scroll", updateActiveLink);
     window.addEventListener("resize", updateActiveLink);
 
-    // Update when a sidebar link is clicked
     navLinks.forEach(link => {
-        link.addEventListener("click", function () {
-            setTimeout(updateActiveLink, 100);
+        link.addEventListener("click", () => {
+            setTimeout(updateActiveLink, 150);
         });
     });
 
