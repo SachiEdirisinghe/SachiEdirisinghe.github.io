@@ -510,6 +510,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
   </div>
   <!-- ACTIVE SIDEBAR NAVIGATION -->
 <script>
+<script>
 document.addEventListener("DOMContentLoaded", function () {
 
     const navLinks = document.querySelectorAll(".sidebar a");
@@ -520,27 +521,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function updateActiveLink() {
 
-        let currentSection = "";
+        let currentSection = sections[0];
 
         sections.forEach(section => {
             const sectionTop = section.getBoundingClientRect().top;
 
-            if (sectionTop <= 180) {
-                currentSection = section.id;
+            if (sectionTop <= window.innerHeight * 0.35) {
+                currentSection = section;
             }
         });
 
+        // Highlight the correct navigation link
         navLinks.forEach(link => {
-            link.classList.remove("active");
-
-            if (link.getAttribute("href") === "#" + currentSection) {
-                link.classList.add("active");
-            }
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + currentSection.id
+            );
         });
     }
 
     window.addEventListener("scroll", updateActiveLink);
-    window.addEventListener("load", updateActiveLink);
+    window.addEventListener("resize", updateActiveLink);
 
     updateActiveLink();
 
