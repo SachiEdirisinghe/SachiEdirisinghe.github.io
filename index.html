@@ -525,7 +525,7 @@ document.addEventListener("DOMContentLoaded", function () {
         sections.forEach(section => {
             const sectionTop = section.getBoundingClientRect().top;
 
-            if (sectionTop <= window.innerHeight * 0.35) {
+            if (sectionTop <= 150) {
                 currentSection = section;
             }
         });
@@ -541,6 +541,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     window.addEventListener("scroll", updateActiveLink);
     window.addEventListener("resize", updateActiveLink);
+
+    // Update when a sidebar link is clicked
+    navLinks.forEach(link => {
+        link.addEventListener("click", function () {
+            setTimeout(updateActiveLink, 100);
+        });
+    });
 
     updateActiveLink();
 
