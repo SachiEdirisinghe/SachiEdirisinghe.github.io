@@ -1,11 +1,12 @@
 
 <!DOCTYPE html>
-<html lang="en">
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
   <title>Sachi Edirisinghe</title>
 
   <style>
@@ -23,9 +24,11 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     }
 
     .container {
-      max-width: 1000px;
-      margin-left: 260px;
-      padding: 20px;
+    width: calc(100% - 260px);
+    max-width: 1260px;
+    margin-left: 260px;
+    padding: 20px;
+    box-sizing: border-box;
     }
 
     /* HERO SECTION */
@@ -43,11 +46,13 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     }
 
     .profile-img {
-      width: 150px;
-      height: 150px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 4px solid #ddd;
+    width: 150px;
+    height: 150px;
+    max-width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 4px solid #ddd;
+    box-sizing: border-box;
     }
 
     .hero-text h1 {
@@ -205,23 +210,25 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
       color: #777;
     }
 
-    /* MOBILE */
-    @media (max-width: 768px) {
-      .container {
-        margin-left: 0;
-        width: 100%;
-        padding: 15px;
-      }
+/* TABLET */
+@media (max-width: 1023px) and (min-width: 769px) {
 
-      .hero {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      nav ul {
-        justify-content: center;
-      }
+    .sidebar {
+        width: 180px;
+        padding: 25px 12px;
     }
+
+    .container {
+        margin-left: 180px;
+        width: calc(100% - 180px);
+        padding: 15px;
+    }
+
+    .hero {
+        gap: 16px;
+    }
+
+}
     /* RESEARCH PHOTOGRAPH */
 .research-photo {
     width: 100%;
@@ -256,10 +263,105 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
 
 /* MOBILE */
 @media (max-width: 768px) {
+
+    /* Sidebar moves to the top */
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .sidebar li {
+        margin-bottom: 0;
+    }
+
+    .sidebar a {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .sidebar i {
+        width: auto;
+        margin-right: 4px;
+    }
+
+    /* Main content */
+    .container {
+        margin-left: 0;
+        width: 100%;
+        max-width: 100%;
+        padding: 12px;
+    }
+
+    /* Profile section */
+    .hero {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .hero-text h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero-text h2 {
+        font-size: 0.95rem;
+    }
+
+    .hero-text p {
+        font-size: 0.95rem;
+    }
+
+    .links a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    /* Content sections */
+    section {
+        padding: 18px;
+        margin-top: 18px;
+    }
+
+    section h2 {
+        font-size: 1.25rem;
+    }
+
+    .item h3 {
+        font-size: 1.05rem;
+    }
+
+    /* Research image */
     .research-image {
         max-height: 300px;
+        object-fit: contain;
     }
+
+    /* Footer */
+    footer {
+        padding: 20px 10px;
+    }
+
 }
+    /* GENERAL RESPONSIVENESS */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    body {
+        overflow-wrap: break-word;
+    }
   </style>
 </head>
 
