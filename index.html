@@ -113,16 +113,28 @@
     }
 
     .sidebar a {
-      text-decoration: none;
-      color: #17365D;
-      font-weight: bold;
+    display: block;
+    text-decoration: none;
+    color: #17365D;
+    font-weight: bold;
+    padding: 10px 12px;
+    border-left: 4px solid transparent;
+    border-radius: 5px;
+    transition: all 0.25s ease;
     }
 
     .sidebar a:hover {
-      color: #3976A8;
+    color: #3976A8;
+    background: #E5EDF6;
+    }
+
+    .sidebar a.active {
+    color: #17365D;
+    background: #E0EAF5;
+    border-left: 4px solid #3976A8;
     }
    
-
+    /* Button */
     button {
       padding: 6px 12px;
       border: 1px solid #ccc;
