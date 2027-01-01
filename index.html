@@ -508,7 +508,44 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     </footer>
 
   </div>
+  <!-- ACTIVE SIDEBAR NAVIGATION -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+    const navLinks = document.querySelectorAll(".sidebar a");
+
+    const sections = Array.from(navLinks)
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(section => section !== null);
+
+    function updateActiveLink() {
+
+        let currentSection = "";
+
+        sections.forEach(section => {
+            const sectionTop = section.getBoundingClientRect().top;
+
+            if (sectionTop <= 180) {
+                currentSection = section.id;
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove("active");
+
+            if (link.getAttribute("href") === "#" + currentSection) {
+                link.classList.add("active");
+            }
+        });
+    }
+
+    window.addEventListener("scroll", updateActiveLink);
+    window.addEventListener("load", updateActiveLink);
+
+    updateActiveLink();
+
+});
+</script>
 </body>
 </html>
 
